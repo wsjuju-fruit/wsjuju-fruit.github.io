@@ -31,5 +31,31 @@ document.title='WSJUJU';
 document.querySelectorAll('.mark,footer').forEach(e=>e.textContent=e.textContent.replaceAll('WSJUJU FRESH','WSJUJU'));
 (()=>{const f=document.getElementById('orderForm'),a=document.getElementById('oaddr');if(!f||!a||document.getElementById('postcodeSearch'))return;let p=document.getElementById('opostcode');if(!p){a.parentElement.insertAdjacentHTML('beforebegin','<div class="order-field"><label for="opostcode">우편번호 · Mã bưu điện</label><input id="opostcode" type="text" inputmode="numeric" required minlength="5" maxlength="5" pattern="[0-9]{5}" placeholder="12345"></div>');p=document.getElementById('opostcode');const submit=f.onsubmit;a.maxLength=392;f.onsubmit=function(e){const z=p.value.trim();if(!/^[0-9]{5}$/.test(z)){e.preventDefault();p.reportValidity();p.focus();return}const old=a.value;a.value='('+z+') '+old;try{return submit.call(this,e)}finally{a.value=old}}}a.parentElement.insertAdjacentHTML('beforebegin','<div class="order-field"><button type="button" class="secondary" id="postcodeSearch">주소 검색 · Tìm địa chỉ</button><div id="postcodePanel" hidden><button type="button" class="secondary" id="postcodeClose">닫기 · Đóng</button><div id="postcodeBox" style="width:100%;height:460px;overflow:hidden"></div></div></div>');const b=document.getElementById('postcodeSearch'),panel=document.getElementById('postcodePanel'),box=document.getElementById('postcodeBox');const close=()=>{panel.hidden=true;box.replaceChildren()};document.getElementById('postcodeClose').onclick=close;a.placeholder='상세주소 / Số nhà, căn hộ, tầng, phòng';const err=()=>{box.textContent='직접 입력해 주세요 / Vui lòng nhập thủ công';b.disabled=false};const show=()=>{b.disabled=false;if(panel.hidden)return;try{box.replaceChildren();new window.kakao.Postcode({width:'100%',height:'100%',oncomplete:d=>{if(!p.disabled&&!a.disabled){p.value=d.zonecode;a.value=d.address+' ';close();a.focus()}else close()}}).embed(box)}catch(e){err()}};b.onclick=()=>{if(p.disabled||a.disabled)return;panel.hidden=false;if(window.kakao&&window.kakao.Postcode){show();return}b.disabled=true;const s=document.createElement('script');s.src='https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';s.onload=show;s.onerror=err;document.head.append(s)}})();
 </script>
+
+  <style>
+#lang{display:none!important}
+</style>
+<script>
+function koreanOnly(){
+  const texts={
+    '#intro':'전국 택배 배송',
+    'footer':'WSJUJU · 광주광역시',
+    '#postcodeSearch':'주소 검색',
+    '#postcodeClose':'닫기',
+    'label[for="opostcode"]':'우편번호'
+  };
+  for(const key in texts){
+    const e=document.querySelector(key);
+    if(e&&e.textContent!==texts[key])
+      e.textContent=texts[key];
+  }
+  const a=document.getElementById('oaddr');
+  if(a)a.placeholder='상세주소 (동, 호수 등)';
+}
+koreanOnly();
+new MutationObserver(koreanOnly).observe(
+  document.body,{childList:true,subtree:true}
+);
+</script>
 </body>
 </html>
