@@ -36,7 +36,25 @@ document.querySelectorAll('.mark,footer').forEach(e=>e.textContent=e.textContent
 #lang{display:none!important}
 </style>
 <script>
-function koreanOnly(){
+function koreanOnly(){  if(new URLSearchParams(location.search).get('lang')==='vi'){
+    if(lang!=='vi'){lang='vi';render();}
+    document.documentElement.lang='vi';
+    const viTexts={
+      '#intro':'Giao hàng toàn Hàn Quốc',
+      'footer':'WSJUJU · Gwangju, Hàn Quốc',
+      '#postcodeSearch':'Tìm địa chỉ',
+      '#postcodeClose':'Đóng',
+      'label[for="opostcode"]':'Mã bưu điện'
+    };
+    for(const key in viTexts){
+      const e=document.querySelector(key);
+      if(e&&e.textContent!==viTexts[key])
+        e.textContent=viTexts[key];
+    }
+    const a=document.getElementById('oaddr');
+    if(a)a.placeholder='Số nhà, căn hộ, tầng, phòng';
+    return;
+}
   const texts={
     '#intro':'전국 택배 배송',
     'footer':'WSJUJU · 광주광역시',
